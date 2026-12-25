@@ -1,0 +1,10 @@
+node_modules/
+compiled/
+dist/
+release/
+*.generated.html
+*.log
+proyectos.json*
+editores.json
+.env*
+.DS_Store

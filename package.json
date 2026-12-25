@@ -1,0 +1,58 @@
+{
+  "name": "mis-proyectos-local",
+  "productName": "Mis Proyectos",
+  "description": "Gestor local de proyectos",
+  "version": "1.0.0",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "build": "node build.cjs",
+    "start": "node node_modules/electron/install.js && npm run build && electron .",
+    "dist": "node node_modules/electron/install.js && npm run build && electron-builder --publish never",
+    "test": "node --test electron/*.test.cjs"
+  },
+  "build": {
+    "appId": "local.misproyectos.desktop",
+    "files": [
+      "electron/**/*.cjs",
+      "src/core/statuses.json",
+      "!electron/**/*.test.cjs",
+      "dist/**/*"
+    ],
+    "win": {
+      "signExecutable": false,
+      "icon": "build/icon.ico"
+    },
+    "directories": {
+      "output": "release"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "Mis-Proyectos-1.0.0-Windows.exe"
+    },
+    "electronDist": "node_modules/electron/dist",
+    "mac": {
+      "target": "dmg",
+      "category": "public.app-category.developer-tools"
+    },
+    "linux": {
+      "target": "AppImage",
+      "category": "Development"
+    }
+  },
+  "devDependencies": {
+    "@angular/compiler": "^22.3.4",
+    "@angular/compiler-cli": "^22.3.4",
+    "@angular/core": "^22.3.4",
+    "@angular/platform-browser": "^22.3.4",
+    "electron": "^42.11.18",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2",
+    "lucide": "^1.96.0",
+    "rxjs": "^7.8.2",
+    "typescript": "^6.0.3",
+    "@babel/core": "^8.1.0"
+  },
+  "author": "Luis Andres Martinez Berraquero"
+}
