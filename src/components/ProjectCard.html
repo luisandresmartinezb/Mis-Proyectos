@@ -1,0 +1,105 @@
+<article>
+  <header>
+    <b [style.background-color]="vm.color(p.group)">#FolderCode#</b>
+    <h2>{{ p.name }}</h2>
+    <span>{{ vm.groupName(p.group) }}</span>
+    <button
+      class="icon push"
+      [class.gold]="p.fav"
+      title="{{ vm.t('Favorito') }}"
+      (click)="vm.favorite(i)"
+    >
+      #Star#
+    </button>
+    <button class="icon" title="{{ vm.t('Editar') }}" (click)="vm.open(i)">
+      #Pencil#
+    </button>
+    <button
+      class="icon"
+      title="{{ vm.t('Quitar') }}"
+      (click)="vm.open(i, 'delete')"
+    >
+      #Trash2#
+    </button>
+  </header>
+  <div class="meta">
+    <span [attr.data-state]="p.status || 'En desarrollo'">{{
+      vm.t(p.status || 'En desarrollo')
+    }}</span>
+    @if (p.lastOpened) {
+      {{ vm.t("Última apertura") }} ·
+      {{ p.lastOpened | date: "dd/MM/yyyy HH:mm" }}
+    }
+  </div>
+  @if (p.description) {
+    <p class="description">{{ p.description }}</p>
+  }
+  @for (d of p.details; track $index; let j = $index) {
+    <section>
+      <div class="path">
+        <strong>{{
+          d.exists
+            ? d.tech === "Carpeta"
+              ? vm.t(d.tech)
+              : d.tech
+            : vm.t("Carpeta no encontrada")
+        }}</strong>
+        @if (d.branch) {
+          <small class="branch" [title]="d.branch"
+            >#GitBranch# {{ d.branch }}</small
+          >
+        }
+        <div [title]="p.paths[j]">{{ p.paths[j] }}</div>
+      </div>
+      <button [disabled]="!d.exists" (click)="vm.action('editor', i, j)">
+        #CodeXml# {{ d.label }}
+      </button>
+      @if (d.ide !== "code") {
+        <button
+          title="{{ vm.t('Abrir con VS Code') }}"
+          (click)="vm.action('code', i, j)"
+        >
+          VS Code
+        </button>
+      }
+      <button
+        title="{{ vm.t('Configurar la ubicación de') }} {{ d.label }}"
+        [disabled]="!d.exists"
+        (click)="vm.action('configure', i, j)"
+      >
+        #Settings#
+      </button>
+      <button
+        [disabled]="!d.exists"
+        (click)="vm.action('folder', i, j)"
+        title="{{ vm.t('Abrir carpeta') }}"
+      >
+        #FolderOpen#
+      </button>
+      <button
+        [disabled]="!d.exists"
+        title="{{ vm.t('Abrir terminal') }}"
+        (click)="vm.action('terminal', i, j)"
+      >
+        #Terminal#
+      </button>
+      @if (d.github) {
+        <button
+          title="{{ vm.t('Abrir en GitHub') }}"
+          (click)="vm.action('github', i, j)"
+        >
+          #ExternalLink#
+        </button>
+      }
+      @if (d.start || d.html) {
+        <button
+          class="run"
+          [title]="d.script || vm.t('Ver web')"
+          (click)="vm.action('run', i, j)"
+        >
+          #Play# {{ d.start ? vm.t("Ejecutar") : vm.t("Ver web") }}
+        </button>
+      }
+    </section>
+  }
+</article>

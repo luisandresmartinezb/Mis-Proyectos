@@ -1,0 +1,169 @@
+@if (vm.modal) {
+  <div class="veil">
+    <article role="dialog">
+      @if (vm.modal === "categories") {
+        <h2>{{ vm.t("Editar categorías") }}</h2>
+        @if (vm.removing; as r) {
+          <p>
+            {{ vm.t("¿Quitar") }} «{{
+              vm.groupName(r.name) || vm.t("Sin nombre")
+            }}»?
+          </p>
+          @if (vm.count(r)) {
+            <label
+              >{{ vm.t("Mover sus proyectos") }} ({{ vm.count(r) }})
+              {{ vm.t("a") }}
+              <select
+                (change)="vm.destination = vm.rows[+$any($event.target).value]"
+              >
+                @for (t of vm.rows; track t; let k = $index) {
+                  @if (t !== r && !t.hidden) {
+                    <option [value]="k" [selected]="vm.destination === t">
+                      {{ vm.groupName(t.name) || vm.unnamed() }}
+                    </option>
+                  }
+                }
+              </select></label
+            >
+            @if (!vm.destination) {
+              <p>
+                {{ vm.t("Vuelve y activa otra categoría antes de continuar.") }}
+              </p>
+            }
+          }
+          <section>
+            <button (click)="vm.removing = null">{{ vm.t("Volver") }}</button
+            ><button
+              class="run transfer"
+              [disabled]="vm.count(r) > 0 && !vm.destination"
+              (click)="vm.remove()"
+            >
+              {{ vm.t("Confirmar y volver") }}
+            </button>
+          </section>
+          <p>{{ vm.t("Los cambios se aplicarán al guardar.") }}</p>
+        } @else {
+          <p>
+            {{
+              vm.t(
+                "Ocultar una categoría la quita del menú y de las nuevas fichas. Sus proyectos siguen en Todos."
+              )
+            }}
+          </p>
+          @for (r of vm.rows; track r) {
+            <section class="group">
+              <input
+                type="vm.color"
+                aria-label="Color"
+                [value]="r.color"
+                (input)="r.color = $any($event.target).value"
+              />
+              <input
+                aria-label="{{ vm.t('Nombre de categoría') }}"
+                maxlength="36"
+                placeholder="{{ vm.t('Nombre de categoría') }}"
+                [value]="vm.groupName(r.name)"
+                (input)="r.name = $any($event.target).value; vm.error.set('')"
+              />
+              <em>{{ vm.count(r) }}</em>
+              <button
+                [title]="r.hidden ? vm.t('Mostrar') : vm.t('Ocultar')"
+                (click)="r.hidden = !r.hidden; vm.error.set('')"
+              >
+                @if (r.hidden) {
+                  #EyeOff#
+                } @else {
+                  #Eye#
+                }
+              </button>
+              <button
+                title="{{ vm.t('Eliminar categoría') }}"
+                [disabled]="vm.rows.length === 1"
+                (click)="vm.ask(r)"
+              >
+                #Trash2#
+              </button>
+            </section>
+          }
+          <button class="run add" (click)="vm.addGroup()">
+            #Plus# {{ vm.t("Nueva categoría") }}
+          </button>
+        }
+      } @else if (vm.modal === "delete") {
+        <h2>{{ vm.t("¿Quitar") }} {{ vm.draft().name }}?</h2>
+        <p>{{ vm.t("Los archivos seguirán en tu ordenador.") }}</p>
+      } @else {
+        <h2>
+          {{ vm.edit < 0 ? vm.t("Nuevo proyecto") : vm.t("Editar proyecto") }}
+        </h2>
+        <label
+          >{{ vm.t("Nombre")
+          }}<input
+            autofocus
+            [value]="vm.draft().name"
+            (input)="vm.draft().name = $any($event.target).value"
+        /></label>
+        <label
+          >{{ vm.t("Categoría")
+          }}<input id="category" list="category-options" maxlength="36" autocomplete="off"
+            [placeholder]="vm.t('Escribe una categoría o elige una existente')"
+            [value]="vm.draft().group"
+            (input)="vm.draft().group = $any($event.target).value; vm.error.set('')" />
+        </label>
+        <datalist id="category-options">
+          @for (g of vm.choices; track g) { <option [value]="g"></option> }
+        </datalist>
+        <label
+          >{{ vm.t("Descripción")
+          }}<input
+            maxlength="180"
+            [value]="vm.draft().description || ''"
+            (input)="vm.draft().description = $any($event.target).value"
+        /></label>
+        <label
+          >{{ vm.t("Estado")
+          }}<select (change)="vm.draft().status = $any($event.target).value">
+            @for (st of vm.statuses; track st) {
+              <option
+                [selected]="(vm.draft().status || 'En desarrollo') === st"
+                [value]="st"
+              >
+                {{ vm.t(st) }}
+              </option>
+            }
+          </select></label
+        >
+        <p>{{ vm.t("Carpetas del proyecto") }}</p>
+        @for (dir of vm.draft().paths; track $index; let j = $index) {
+          <section>
+            <button class="pick" (click)="vm.pick(j)">
+              #FolderOpen# {{ dir || vm.t("Elegir carpeta") }}
+            </button>
+            @if (vm.draft().paths.length > 1) {
+              <button
+                title="{{ vm.t('Quitar carpeta') }}"
+                (click)="vm.draft().paths.splice(j, 1)"
+              >
+                #X#
+              </button>
+            }
+          </section>
+        }
+        <button class="run" (click)="vm.draft().paths.push('')">
+          #Plus# {{ vm.t("Otra carpeta") }}
+        </button>
+      }
+      <footer>
+        <button (click)="vm.modal = ''; vm.error.set('')">
+          {{ vm.t("Cancelar") }}</button
+        ><button
+          class="primary"
+          [disabled]="vm.modal === 'categories' && vm.removing !== null"
+          (click)="vm.submit()"
+        >
+          {{ vm.modal === "delete" ? vm.t("Quitar") : vm.t("Guardar") }}
+        </button>
+      </footer>
+    </article>
+  </div>
+}

@@ -1,0 +1,128 @@
+<aside>
+  <strong class="brand"
+    ><b>#Layers#</b> {{ vm.t("Mis Proyectos")
+    }}<button
+      class="about-trigger"
+      title="{{ vm.t('Acerca de Mis Proyectos') }}"
+      aria-label="{{ vm.t('Acerca de Mis Proyectos') }}"
+      (click)="about.showModal()"
+    >
+      #Settings#
+    </button></strong
+  >
+  <dialog #about class="about" aria-labelledby="about-title">
+    <header>
+      <b>#Layers#</b>
+      <div>
+        <h2 id="about-title">{{ vm.t("Acerca de Mis Proyectos") }}</h2>
+        <small>{{ vm.t("Versión") + " " + vm.version() }}</small>
+      </div>
+      <button
+        class="icon push"
+        aria-label="{{ vm.t('Cerrar') }}"
+        (click)="about.close()"
+      >
+        #X#
+      </button>
+    </header>
+    <p class="author">
+      {{ vm.t("Autor") }} <strong>Luis Andres Martinez Berraquero</strong>
+    </p>
+    <h3>{{ vm.t("Cómo usar la aplicación") }}</h3>
+    <ol>
+      <li>
+        <strong>{{ vm.t("Añade un proyecto.") }}</strong> {{ vm.t("Pulsa") }}
+        <strong>{{ vm.t("Nuevo proyecto") }}</strong>{{
+          vm.t(
+            ", escribe el nombre, elige una categoría y selecciona la carpeta. Si tienes una web y una API, usa"
+          )
+        }}
+        <strong>{{ vm.t("Otra carpeta") }}</strong>
+        {{ vm.t("para reunirlas. Pulsa") }}
+        <strong>{{ vm.t("Guardar") }}</strong>.
+      </li>
+      <li>
+        <strong>{{ vm.t("Encuéntralo.") }}</strong>
+        {{
+          vm.t(
+            "Busca por nombre o tecnología. Pulsa la estrella para marcar un favorito y usa"
+          )
+        }}
+        <strong>{{ vm.t("Editar categorías") }}</strong>
+        {{ vm.t("para organizar tus fichas.") }}
+      </li>
+      <li>
+        <strong>{{ vm.t("Abre el código.") }}</strong>
+        {{
+          vm.t(
+            "Pulsa el nombre del editor sugerido o el icono de carpeta para ver los archivos. El engranaje de cada fila permite elegir el editor instalado."
+          )
+        }}
+      </li>
+      <li>
+        <strong>{{ vm.t("Inicia el proyecto.") }}</strong>
+        {{ vm.t("Si aparece") }} <strong>{{ vm.t("Ejecutar") }}</strong>{{
+          vm.t(
+            ", revisa el comando antes de aceptarlo. Para una página estática, pulsa"
+          )
+        }}
+        <strong>{{ vm.t("Ver web") }}</strong>.
+      </li>
+    </ol>
+    <p class="note">
+      {{
+        vm.t(
+          "Las fichas se guardan en este equipo. Quitar una ficha conserva los archivos de tu proyecto."
+        )
+      }}
+    </p>
+    <footer>
+      <button class="primary" (click)="about.close()">
+        {{ vm.t("Entendido") }}
+      </button>
+    </footer>
+  </dialog>
+  <small>{{ vm.t("BIBLIOTECA") }}</small>
+  <button [class.active]="vm.filter === 'Todos'" (click)="vm.filter = 'Todos'">
+    #LayoutGrid# {{ vm.t("Todos") }} <em>{{ vm.items.length }}</em>
+  </button>
+  <button
+    [class.active]="vm.filter === 'Favoritos'"
+    (click)="vm.filter = 'Favoritos'"
+  >
+    #Star# {{ vm.t("Favoritos") }}
+  </button>
+  <small>{{ vm.t("CATEGORÍAS") }}</small>
+  <div class="categories">
+    @for (g of vm.groups; track g) {
+      <button
+        [title]="vm.groupName(g)"
+        [class.active]="vm.filter === g"
+        (click)="vm.filter = g"
+      >
+        <i [style.background-color]="vm.color(g)"></i>
+        <div>{{ vm.groupName(g) }}</div>
+      </button>
+    }
+  </div>
+  <button class="manage" (click)="vm.manage()">
+    #SlidersHorizontal# {{ vm.t("Editar categorías") }}
+  </button>
+  <div class="backups">
+    <button (click)="vm.transfer('backup')">
+      #Download# {{ vm.t("Exportar") }}</button
+    ><button (click)="vm.transfer('restore')">
+      #Upload# {{ vm.t("Importar") }}
+    </button>
+  </div>
+  <button
+    class="language"
+    [title]="vm.english() ? 'Cambiar a español' : 'Switch to English'"
+    (click)="vm.switchLanguage()"
+  >
+    #Languages# {{ vm.english() ? "Español" : "English" }}
+  </button>
+  <button class="theme" (click)="vm.save(vm.items, !vm.state().dark)">
+    #SunMoon# {{ vm.state().dark ? vm.t("Modo claro") : vm.t("Modo oscuro") }}
+  </button>
+</aside>

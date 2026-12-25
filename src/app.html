@@ -1,0 +1,84 @@
+<div class="shell" [class.dark]="vm.state().dark">
+  <hub-sidebar />
+  <main>
+    <header>
+      <div>
+        <small>{{ vm.t("ESPACIO DE TRABAJO") }}</small>
+        <h1>
+          {{
+            vm.filter === "Todos"
+              ? vm.t("Mis proyectos")
+              : vm.filter === "Favoritos"
+                ? vm.t("Favoritos")
+                : vm.groupName(vm.filter)
+          }}
+        </h1>
+      </div>
+      <button class="primary" (click)="vm.open()">
+        #Plus# {{ vm.t("Nuevo proyecto") }}
+      </button>
+    </header>
+    <div class="tools">
+      <label class="search"
+        >#Search#<input
+          id="search"
+          aria-label="{{ vm.t('Buscar por nombre o tecnología') }}"
+          placeholder="{{ vm.t('Buscar por nombre o tecnología') }}"
+          [value]="vm.query"
+          (input)="vm.query = $any($event.target).value"
+      /></label>
+      <select
+        aria-label="{{ vm.t('Estado') }}"
+        [value]="vm.status"
+        (change)="vm.status = $any($event.target).value"
+      >
+        <option value="">{{ vm.t("Todos los estados") }}</option>
+        @for (st of vm.statuses; track st) {
+          <option [value]="st">{{ vm.t(st) }}</option>
+        }
+      </select>
+      <select
+        aria-label="{{ vm.t('Ordenar') }}"
+        [value]="vm.order"
+        (change)="vm.order = $any($event.target).value"
+      >
+        <option value="fav">{{ vm.t("Favoritos") }}</option>
+        <option value="recent">{{ vm.t("Recientes") }}</option>
+        <option value="name">{{ vm.t("Nombre A-Z") }}</option>
+      </select>
+      <button title="{{ vm.t('Actualizar') }}" (click)="vm.transfer('read')">
+        #RefreshCw#
+      </button>
+    </div>
+    @for (row of vm.visible; track row.i) {
+      @let p = row.p; @let i = row.i; <hub-projectcard [p]="p" [i]="i" />
+    } @empty {
+      <article class="empty">
+        #FolderCode#
+        @if (vm.items.length) {
+          <h2>{{ vm.t("Sin resultados") }}</h2>
+          <button (click)="vm.clear()">{{ vm.t("Limpiar filtros") }}</button>
+        } @else {
+          <h2>{{ vm.t("Añade tu primer proyecto") }}</h2>
+          <p>
+            {{ vm.t("Agrupa el código de tu web y tu API en una sola ficha.") }}
+          </p>
+          <button class="primary" (click)="vm.open()">
+            #Plus# {{ vm.t("Nuevo proyecto") }}
+          </button>
+        }
+      </article>
+    }
+  </main>
+  <hub-projectdialog />
+  @if (vm.notice() && !vm.error()) {
+    <button class="error success" (click)="vm.notice.set('')">
+      {{ vm.t(vm.notice()) }} #X#
+    </button>
+  }
+  @if (vm.error()) {
+    <button class="error" (click)="vm.error.set('')">
+      {{ vm.t(vm.error()) }} #X#
+    </button>
+  }
+</div>
