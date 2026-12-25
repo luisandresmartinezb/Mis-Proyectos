@@ -1,14 +1,37 @@
-# Mis Proyectos · My Projects
+# Mis Proyectos
 
-[Español](README.md) · Angular 22 · Electron 42 · TypeScript 6
+[Español](README.md) · [Code guide in Spanish](docs/GUIA.md) · [Changelog in Spanish](CHANGELOG.md)
 
-Keep frontend and API folders together, check the current Git branch and open an editor or terminal for each folder. The library stays on your computer. Select **English** in the sidebar to switch from Spanish. The app remembers your choice.
+**Desktop project manager for Windows · Version 1.0.0**
 
-![Dark theme with sample projects](docs/dark.png)
+Group related folders in a single project card. Check the current Git branch, open your editor or start a terminal in the folder you choose. Your library stays on your computer.
+
+Select **English** in the sidebar to switch from Spanish. The app remembers your language and theme.
+
+## Add your first project
+
+1. Click **New project** or press **Ctrl+N**.
+2. Enter a project name. Type a new category or choose one you have already saved.
+3. Select a folder. Use **Add folder** to keep related directories together.
+4. Add an optional description, choose a status and click **Save**.
+
+The category appears in the sidebar when you save. New projects start with **Getting started**.
+
+## Everyday use
+
+- Search by name, description, path or technology with **Ctrl+F**. Filter by status, mark favorites or sort by last opened.
+- Open the suggested editor, file manager or terminal. Use the gear button to configure the editor.
+- Refresh after switching branches. Open GitHub from the card when the app recognizes a GitHub remote named `origin`.
+- **Run** offers `npm start` or, if there is no start script, `npm run dev`. Review the command and only run trusted projects.
 
 ## Install on Windows x64
 
-Open `Mis-Proyectos-1.0.0-Windows.exe`. The installer is unsigned. You can run the app without installing Node.js.
+Open `Mis-Proyectos-1.0.0-Windows.exe` and follow the wizard. The installer is unsigned. You can use the app without installing Node.js.
+
+<details>
+<summary>View installation steps and first launch</summary>
+
+These screenshots show a development build. Version 1.0.0 starts without preset categories.
 
 | 1. Choose who can use the app and click **Siguiente**. | 2. Choose the destination folder and click **Instalar**. |
 | --- | --- |
@@ -18,11 +41,9 @@ Open `Mis-Proyectos-1.0.0-Windows.exe`. The installer is unsigned. You can run t
 | --- | --- |
 | ![Installation progress](docs/instalacion/progreso.png) | ![Installation complete](docs/instalacion/finalizar.png) |
 
-### First launch
+![Empty library before adding a project](docs/instalacion/biblioteca.png)
 
-Click **Nuevo proyecto** to create your first project. The installer and empty library screenshots show a development build. The sidebar now shows only your own categories with projects. In a new library, type your first category in the project form.
-
-![Empty library in dark mode](docs/instalacion/biblioteca.png)
+</details>
 
 ## Run from source
 
@@ -34,12 +55,10 @@ npm test
 npm start
 ```
 
-Use `npm run build` for the interface or `npm run dist` for a local package. Windows builds are unsigned. The packaged executable was tested on Windows. The screenshots show a Windows upgrade. A clean install, macOS and Linux remain unverified.
+Use `npm run build` for the interface or `npm run dist` for a local package. Windows builds are unsigned. The packaged executable was tested on Windows. A clean install, macOS and Linux remain unverified.
 
-## Everyday use
-
-Press **Ctrl+N** to add a project. Type a new category or choose an existing one. Saving the project also saves the category. Use **Add folder** to group related directories. Search with **Ctrl+F**, filter by status and sort by last opened. New projects default to **Getting started**. Older entries without a status remain **In development**. Refresh after changing branches. **Run** offers npm start first, then npm run dev. Review the script and run only trusted projects. Static sites can open directly.
+## Local data and backups
 
 **Export** saves your library, including local paths and descriptions. Keep the backup private. **Import** replaces your library after confirmation. Source files and editor settings are separate. Removing a card keeps the original files.
 
-Luis Andres Martinez Berraquero
+Luis Andrés Martínez Berraquero
