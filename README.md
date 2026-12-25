@@ -8,6 +8,8 @@ Mis Proyectos reúne en una ficha las carpetas que utilizas para trabajar en un 
 
 La aplicación guarda la biblioteca en tu equipo. Puedes usarla en español o en inglés y elegir entre tema claro y oscuro.
 
+![Pantalla principal de Mis Proyectos en modo oscuro, sin proyectos ni categorías predeterminadas](docs/instalacion/biblioteca.png)
+
 ## Cómo añadir tu primer proyecto
 
 1. Pulsa **Nuevo proyecto** o utiliza **Ctrl+N**.
@@ -28,10 +30,7 @@ La categoría aparecerá en el lateral al guardar. Las fichas nuevas empiezan en
 
 Abre `Mis-Proyectos-1.0.0-Windows.exe` y sigue el asistente. El instalador se distribuye sin firma digital. Para usar la aplicación no necesitas instalar Node.js.
 
-<details>
-<summary>Ver la instalación paso a paso y la primera apertura</summary>
-
-Estas capturas corresponden a una compilación de desarrollo. En la versión 1.0.0, la barra lateral empieza sin categorías predeterminadas.
+Las capturas del instalador se tomaron durante el desarrollo.
 
 | 1. Elige quién podrá usar la aplicación y pulsa **Siguiente**. | 2. Elige la carpeta de destino y pulsa **Instalar**. |
 | --- | --- |
@@ -40,10 +39,6 @@ Estas capturas corresponden a una compilación de desarrollo. En la versión 1.0
 | 3. Espera a que termine la instalación. | 4. Deja marcada la opción **Ejecutar Mis Proyectos** y pulsa **Terminar**. |
 | --- | --- |
 | ![Progreso de instalación](docs/instalacion/progreso.png) | ![Instalación completada](docs/instalacion/finalizar.png) |
-
-![Biblioteca vacía antes de añadir el primer proyecto](docs/instalacion/biblioteca.png)
-
-</details>
 
 ## Ejecución desde el código fuente
 

@@ -8,6 +8,8 @@ Group related folders in a single project card. Check the current Git branch, op
 
 Select **English** in the sidebar to switch from Spanish. The app remembers your language and theme.
 
+![Mis Proyectos in dark mode with an empty library](docs/instalacion/biblioteca.png)
+
 ## Add your first project
 
 1. Click **New project** or press **Ctrl+N**.
@@ -28,10 +30,7 @@ The category appears in the sidebar when you save. New projects start with **Get
 
 Open `Mis-Proyectos-1.0.0-Windows.exe` and follow the wizard. The installer is unsigned. You can use the app without installing Node.js.
 
-<details>
-<summary>View installation steps and first launch</summary>
-
-These screenshots show a development build. Version 1.0.0 starts without preset categories.
+The installer screenshots were taken during development.
 
 | 1. Choose who can use the app and click **Siguiente**. | 2. Choose the destination folder and click **Instalar**. |
 | --- | --- |
@@ -40,10 +39,6 @@ These screenshots show a development build. Version 1.0.0 starts without preset 
 | 3. Wait for the installation to finish. | 4. Keep **Ejecutar Mis Proyectos** selected and click **Terminar**. |
 | --- | --- |
 | ![Installation progress](docs/instalacion/progreso.png) | ![Installation complete](docs/instalacion/finalizar.png) |
-
-![Empty library before adding a project](docs/instalacion/biblioteca.png)
-
-</details>
 
 ## Run from source
 
